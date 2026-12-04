@@ -82,9 +82,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .package-card { position: relative; display: flex; min-height: 562px; flex-direction: column; overflow: hidden; color: #fff; background: #233d30; }
 .package-featured { background: #1d362c; }
 .package-photo { position: absolute; inset: 0 0 auto; height: 255px; background-color: #3e5944; background-position: center; background-size: cover; }
-.photo-day { background-image: linear-gradient(180deg, rgb(18 43 33 / 11%), rgb(18 43 33 / 72%)), url("assets/rio-dantas.jpg"); }
-.photo-overnight { background-image: linear-gradient(180deg, rgb(18 43 33 / 11%), rgb(18 43 33 / 72%)), url("assets/barbilla-flower.jpg"); }
-.photo-journey { background-image: linear-gradient(180deg, rgb(18 43 33 / 11%), rgb(18 43 33 / 72%)), url("assets/cabecar-house.jpg"); background-position: center 68%; }
+.photo-day { background-image: linear-gradient(180deg, rgb(18 43 33 / 11%), rgb(18 43 33 / 72%)), url("assets/cabecar-house.jpg"); background-position: center 68%; }
+.photo-overnight { background-image: linear-gradient(180deg, rgb(18 43 33 / 11%), rgb(18 43 33 / 72%)), url("assets/ABSH4292.JPG"); }
+.photo-journey { background-image: linear-gradient(180deg, rgb(18 43 33 / 11%), rgb(18 43 33 / 72%)), url("assets/rio-dantas.jpg"); }
 .package-topline { position: absolute; top: 21px; right: 18px; left: 18px; display: flex; justify-content: space-between; gap: 8px; color: rgb(255 255 255 / 83%); font-size: 7px; letter-spacing: .13em; }
 .package-content { position: relative; display: flex; min-height: 562px; flex: 1; flex-direction: column; margin-top: 206px; padding: 19px 21px 22px; background: linear-gradient(180deg, rgb(25 55 42 / 10%), #18382d 14%); }
 .package-number { color: #c5d0b6; font-family: var(--serif); font-size: 14px; }
@@ -98,9 +98,20 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .package-note { display: flex; gap: 9px; align-items: center; margin: 22px 0 0; color: #7c806f; font-size: 9px; }
 .package-note span { color: #79856a; font-size: 15px; }
 
+.activities { padding-top: 92px; padding-bottom: 100px; }
+.activity-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
+.activity-item { padding: 24px 22px 26px; background: #fff; border: 1px solid #e0dfd3; }
+.activity-number { color: #687b5d; font-family: var(--serif); font-size: 14px; }
+.activity-item h3 { margin: 12px 0 9px; font-family: var(--serif); font-size: 21px; font-weight: 500; letter-spacing: -.02em; }
+.activity-item p { margin: 0; color: #70776b; font-size: 11px; line-height: 1.7; }
+.custom-cta { display: flex; align-items: center; justify-content: space-between; gap: 30px; margin-top: 22px; padding: 30px 34px; color: #fff; background: var(--forest); }
+.custom-cta h3 { margin: 0 0 8px; font-family: var(--serif); font-size: 26px; font-weight: 500; letter-spacing: -.02em; }
+.custom-cta p { max-width: 520px; margin: 0; color: rgb(255 255 255 / 76%); font-size: 12px; line-height: 1.8; }
+.custom-cta .button { flex: 0 0 auto; }
+
 .promise { position: relative; display: flex; min-height: 570px; align-items: center; overflow: hidden; color: #fff; background: var(--forest-deep); }
 .promise-photo, .promise-shade { position: absolute; inset: 0; }
-.promise-photo { background: url("assets/rio-dantas.jpg") center 50% / cover no-repeat; opacity: .65; }
+.promise-photo { background: url("assets/IMG_1787.JPG") center 50% / cover no-repeat; opacity: .65; }
 .promise-shade { background: linear-gradient(90deg, rgb(16 40 31 / 93%) 0%, rgb(16 40 31 / 75%) 48%, rgb(16 40 31 / 28%) 100%); }
 .promise-content { position: relative; z-index: 1; width: 530px; margin-left: 16%; padding: 80px 0; }
 .promise-content .eyebrow { color: #d8dfce; }
@@ -161,6 +172,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .package-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .package-card:last-child { grid-column: 1 / -1; min-height: 490px; }
   .package-card:last-child .package-content { min-height: 490px; }
+    .activity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contact-section { padding-right: 9%; padding-left: 9%; }
 }
 @media (max-width: 640px) {
@@ -203,6 +215,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .package-content p { min-height: unset; }
   .package-photo { height: 250px; }
   .package-note { align-items: flex-start; font-size: 8px; line-height: 1.5; }
+    .activities { padding-top: 67px; padding-bottom: 70px; }
+    .activity-grid { grid-template-columns: 1fr; gap: 12px; }
+    .activity-item { padding: 20px 20px 22px; }
+    .custom-cta { align-items: flex-start; flex-direction: column; gap: 20px; padding: 26px 24px; }
+    .custom-cta h3 { font-size: 23px; }
   .promise { min-height: 535px; }
   .promise-shade { background: linear-gradient(90deg, rgb(16 40 31 / 91%), rgb(16 40 31 / 52%)); }
   .promise-content { width: 87%; margin-left: 7%; padding: 68px 0; }

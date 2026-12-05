@@ -84,7 +84,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .package-photo { position: absolute; inset: 0 0 auto; height: 255px; background-color: #3e5944; background-position: center; background-size: cover; }
 .photo-day { background-image: linear-gradient(180deg, rgb(18 43 33 / 11%), rgb(18 43 33 / 72%)), url("assets/cabecar-house.jpg"); background-position: center 68%; }
 .photo-overnight { background-image: linear-gradient(180deg, rgb(18 43 33 / 11%), rgb(18 43 33 / 72%)), url("assets/ABSH4292.JPG"); }
-.photo-journey { background-image: linear-gradient(180deg, rgb(18 43 33 / 11%), rgb(18 43 33 / 72%)), url("assets/rio-dantas.jpg"); }
+.photo-journey { background-image: linear-gradient(180deg, rgb(18 43 33 / 11%), rgb(18 43 33 / 72%)), url("assets/IMG_1817.jpeg"); }
 .package-topline { position: absolute; top: 21px; right: 18px; left: 18px; display: flex; justify-content: space-between; gap: 8px; color: rgb(255 255 255 / 83%); font-size: 7px; letter-spacing: .13em; }
 .package-content { position: relative; display: flex; min-height: 562px; flex: 1; flex-direction: column; margin-top: 206px; padding: 19px 21px 22px; background: linear-gradient(180deg, rgb(25 55 42 / 10%), #18382d 14%); }
 .package-number { color: #c5d0b6; font-family: var(--serif); font-size: 14px; }
@@ -108,6 +108,13 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .custom-cta h3 { margin: 0 0 8px; font-family: var(--serif); font-size: 26px; font-weight: 500; letter-spacing: -.02em; }
 .custom-cta p { max-width: 520px; margin: 0; color: rgb(255 255 255 / 76%); font-size: 12px; line-height: 1.8; }
 .custom-cta .button { flex: 0 0 auto; }
+
+.commitment { padding-top: 92px; padding-bottom: 100px; background: #e9e8dd; }
+.commitment-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+.commitment-item { padding: 26px 24px 28px; background: #fff; border: 1px solid #e0dfd3; }
+.commitment-number { color: #687b5d; font-family: var(--serif); font-size: 14px; }
+.commitment-item h3 { margin: 12px 0 9px; font-family: var(--serif); font-size: 21px; font-weight: 500; letter-spacing: -.02em; }
+.commitment-item p { margin: 0; color: #70776b; font-size: 11px; line-height: 1.7; }
 
 .promise { position: relative; display: flex; min-height: 570px; align-items: center; overflow: hidden; color: #fff; background: var(--forest-deep); }
 .promise-photo, .promise-shade { position: absolute; inset: 0; }
@@ -173,6 +180,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .package-card:last-child { grid-column: 1 / -1; min-height: 490px; }
   .package-card:last-child .package-content { min-height: 490px; }
     .activity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .commitment-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contact-section { padding-right: 9%; padding-left: 9%; }
 }
 @media (max-width: 640px) {
@@ -220,6 +228,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
     .activity-item { padding: 20px 20px 22px; }
     .custom-cta { align-items: flex-start; flex-direction: column; gap: 20px; padding: 26px 24px; }
     .custom-cta h3 { font-size: 23px; }
+        .commitment { padding-top: 67px; padding-bottom: 70px; }
+        .commitment-grid { grid-template-columns: 1fr; gap: 12px; }
+        .commitment-item { padding: 20px 20px 22px; }
   .promise { min-height: 535px; }
   .promise-shade { background: linear-gradient(90deg, rgb(16 40 31 / 91%), rgb(16 40 31 / 52%)); }
   .promise-content { width: 87%; margin-left: 7%; padding: 68px 0; }

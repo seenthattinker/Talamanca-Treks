@@ -39,7 +39,7 @@ document.querySelector("#inquiry-form").addEventListener("submit", (event) => {
     "",
     data.get("message") || "",
   ].join("\n");
-  const mailto = `mailto:hello@talamancatreks.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const mailto = `mailto:talamanca-treks@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   document.querySelector("#form-status").textContent = "Opening your email app with your inquiry…";
   window.location.href = mailto;
 });

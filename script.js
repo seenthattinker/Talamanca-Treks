@@ -16,30 +16,39 @@ primaryNav.addEventListener("click", (event) => {
   }
 });
 
-document.querySelector("#year").textContent = new Date().getFullYear();
+const yearElem = document.querySelector("#year");
+if (yearElem) {
+  yearElem.textContent = new Date().getFullYear();
+}
 
 document.querySelectorAll("[data-package]").forEach((link) => {
   link.addEventListener("click", () => {
-    document.querySelector("#interest").value = link.dataset.package;
+    const interestSelect = document.querySelector("#interest");
+    if (interestSelect) {
+      interestSelect.value = link.dataset.package;
+    }
   });
 });
 
-document.querySelector("#inquiry-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const form = event.currentTarget;
-  if (!form.reportValidity()) return;
+const inquiryForm = document.querySelector("#inquiry-form");
+if (inquiryForm) {
+  inquiryForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (!form.reportValidity()) return;
 
-  const data = new FormData(form);
-  const subject = `Talamanca Treks inquiry from ${data.get("name")}`;
-  const body = [
-    `Name: ${data.get("name")}`,
-    `Email: ${data.get("email")}`,
-    `Interested in: ${data.get("interest")}`,
-    `Visiting: ${data.get("date") || "Not specified"}`,
-    "",
-    data.get("message") || "",
-  ].join("\n");
-  const mailto = `mailto:talamanca-treks@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  document.querySelector("#form-status").textContent = "Opening your email app with your inquiry…";
-  window.location.href = mailto;
-});
+    const data = new FormData(form);
+    const subject = `Talamanca Treks inquiry from ${data.get("name")}`;
+    const body = [
+      `Name: ${data.get("name")}`,
+      `Email: ${data.get("email")}`,
+      `Interested in: ${data.get("interest")}`,
+      `Visiting: ${data.get("date") || "Not specified"}`,
+      "",
+      data.get("message") || "",
+    ].join("\n");
+    const mailto = `mailto:talamanca-treks@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    document.querySelector("#form-status").textContent = "Opening your email app with your inquiry…";
+    window.location.href = mailto;
+  });
+}

@@ -84,6 +84,13 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .package-card { position: relative; display: flex; min-height: 590px; flex-direction: column; overflow: hidden; color: #fff; background: #233d30; border-radius: 4px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); transition: transform .2s, box-shadow .2s; }
 .package-card-clickable:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0,0,0,0.18); }
 .hero-subpage { min-height: 550px !important; }
+
+/* Gallery Section */
+.gallery-section { padding-top: 80px; padding-bottom: 90px; background: #e9e8dd; }
+.gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.gallery-item { position: relative; overflow: hidden; border-radius: 4px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); background: #233d30; aspect-ratio: 4/3; }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease, filter .3s ease; display: block; }
+.gallery-item:hover img { transform: scale(1.04); filter: brightness(1.05); }
 .package-featured { background: #1d362c; }
 .package-photo { position: absolute; inset: 0 0 auto; height: 255px; background-color: #3e5944; background-position: center; background-size: cover; }
 .photo-day { background-image: linear-gradient(180deg, rgb(18 43 33 / 11%), rgb(18 43 33 / 72%)), url("assets/cabecar-house.jpg"); background-position: center 68%; }
@@ -247,6 +254,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .commitment-item { padding: 22px 22px 24px; }
   .commitment-item h3 { font-size: 21px; }
   .commitment-item p { font-size: 15px; }
+  .gallery-section { padding-top: 60px; padding-bottom: 60px; }
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .promise { min-height: 535px; }
   .promise-shade { background: linear-gradient(90deg, rgb(16 40 31 / 91%), rgb(16 40 31 / 52%)); }
   .promise-content { width: 87%; margin-left: 7%; padding: 68px 0; }

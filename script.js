@@ -52,3 +52,90 @@ if (inquiryForm) {
     window.location.href = mailto;
   });
 }
+
+/* ── Lightbox ── */
+(function () {
+  const lightbox = document.querySelector("#lightbox");
+  if (!lightbox) return;
+
+  const img = lightbox.querySelector(".lightbox-img");
+  const counter = lightbox.querySelector(".lightbox-counter");
+  const closeBtn = lightbox.querySelector(".lightbox-close");
+  const prevBtn = lightbox.querySelector(".lightbox-prev");
+  const nextBtn = lightbox.querySelector(".lightbox-next");
+
+  let galleryItems = [];
+  let currentIndex = 0;
+
+  function getGalleryItems() {
+    const pageGallery = document.querySelector(".gallery-grid");
+    if (!pageGallery) return [];
+    return Array.from(pageGallery.querySelectorAll(".gallery-item img"));
+  }
+
+  function show(index) {
+    if (!galleryItems.length) return;
+    currentIndex = (index + galleryItems.length) % galleryItems.length;
+    const src = galleryItems[currentIndex].getAttribute("src");
+    const alt = galleryItems[currentIndex].getAttribute("alt") || "";
+    img.src = src;
+    img.alt = alt;
+    counter.textContent = `${currentIndex + 1} / ${galleryItems.length}`;
+    lightbox.classList.add("is-open");
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function close() {
+    lightbox.classList.remove("is-open");
+    lightbox.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  function next() { show(currentIndex + 1); }
+  function prev() { show(currentIndex - 1); }
+
+  // Click on gallery items
+  document.querySelector(".gallery-grid").addEventListener("click", (e) => {
+    const clickedImg = e.target.closest(".gallery-item img");
+    if (!clickedImg) return;
+    e.preventDefault();
+    galleryItems = getGalleryItems();
+    const idx = galleryItems.indexOf(clickedImg);
+    show(idx >= 0 ? idx : 0);
+  });
+
+  // Close button
+  closeBtn.addEventListener("click", close);
+
+  // Click outside image to close
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) close();
+  });
+
+  // Prev / Next buttons
+  prevBtn.addEventListener("click", (e) => { e.stopPropagation(); prev(); });
+  nextBtn.addEventListener("click", (e) => { e.stopPropagation(); next(); });
+
+  // Keyboard navigation
+  document.addEventListener("keydown", (e) => {
+    if (!lightbox.classList.contains("is-open")) return;
+    switch (e.key) {
+      case "Escape": close(); break;
+      case "ArrowLeft": prev(); break;
+      case "ArrowRight": next(); break;
+    }
+  });
+
+  // Touch swipe support
+  let touchStartX = 0;
+  lightbox.addEventListener("touchstart", (e) => {
+    touchStartX = e.touches[0].clientX;
+  });
+  lightbox.addEventListener("touchend", (e) => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 60) {
+      diff > 0 ? next() : prev();
+    }
+  });
+})();

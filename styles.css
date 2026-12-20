@@ -162,6 +162,7 @@ button, input, select, textarea { font: inherit; }
 .commitment-number { color: var(--terracotta); font-family: var(--serif); font-size: 15px; font-weight: 600; }
 .commitment-item h3 { margin: 10px 0 8px; font-family: var(--serif); font-size: 21px; font-weight: 500; letter-spacing: -.02em; color: var(--forest); }
 .commitment-item p { margin: 0; color: var(--ink-light); font-size: 14px; line-height: 1.7; }
+.commitment-image { width: 100%; margin-top: 16px; border-radius: 6px; aspect-ratio: 4/3; object-fit: cover; }
 
 /* ── Gallery ── */
 .gallery-section { padding-top: 80px; padding-bottom: 90px; background: var(--sand); }

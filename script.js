@@ -96,7 +96,8 @@ if (inquiryForm) {
   function prev() { show(currentIndex - 1); }
 
   // Click on gallery items
-  document.querySelector(".gallery-grid").addEventListener("click", (e) => {
+  const galleryGrid = document.querySelector(".gallery-grid");
+  if (galleryGrid) galleryGrid.addEventListener("click", (e) => {
     const clickedImg = e.target.closest(".gallery-item img");
     if (!clickedImg) return;
     e.preventDefault();
